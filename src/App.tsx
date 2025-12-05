@@ -39,11 +39,22 @@ const App = () => {
         );
     };
 
+    const resetIngredients = () => {
+        setIngredients(prev =>
+        prev.map(item => ({ ...item, count: 0 }))
+        );
+    };
+
   return (
     <>
       <div className="app">
+          <div>
       <IngredientList ingredients={INGREDIENTS} counts={ingredients} onAdd={addIngredient} onRemove={removeIngredient} />
-      <Burger ingredients={ingredients} price={totalPrice} />
+      <button className="reset-btn" onClick={resetIngredients}>
+          Remove all ingredients
+      </button>
+          </div>
+          <Burger ingredients={ingredients} price={totalPrice} />
       </div>
     </>
   )

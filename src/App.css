@@ -51,3 +51,14 @@
 .app > * {
   flex: 1;
 }
+
+.reset-btn {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: #572626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
