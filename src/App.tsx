@@ -42,7 +42,7 @@ const App = () => {
   return (
     <>
       <div className="app">
-      <IngredientList ingredients={INGREDIENTS} onAdd={addIngredient} onRemove={removeIngredient} />
+      <IngredientList ingredients={INGREDIENTS} counts={ingredients} onAdd={addIngredient} onRemove={removeIngredient} />
       <Burger ingredients={ingredients} price={totalPrice} />
       </div>
     </>
