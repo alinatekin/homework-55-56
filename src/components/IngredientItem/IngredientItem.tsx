@@ -4,9 +4,10 @@ import "./IngredientItem.css";
 interface Props {
     item: Ingredient;
     onAdd: () => void;
+    onRemove: () => void;
 }
 
-const IngredientItem: React.FC<Props> = ({ item, onAdd}) => {
+const IngredientItem: React.FC<Props> = ({ item, onAdd, onRemove}) => {
     return (
         <div className="ingredient-item">
             <img src={item.image} alt="item.name" className="ingredient-image" />
@@ -15,6 +16,7 @@ const IngredientItem: React.FC<Props> = ({ item, onAdd}) => {
                 <p>Price: {item.price}</p>
             </div>
             <button onClick={onAdd}>+</button>
+            <button className="remove-btn" onClick={onRemove}>-</button>
         </div>
     );
 };

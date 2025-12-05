@@ -4,9 +4,10 @@ import IngredientItem from "../IngredientItem/IngredientItem.tsx";
 interface Props {
     ingredients: Ingredient[];
     onAdd: (name: string) => void;
+    onRemove: (name: string) => void;
 }
 
-const IngredientList: React.FC<Props> = ({ ingredients, onAdd }) => {
+const IngredientList: React.FC<Props> = ({ ingredients, onAdd, onRemove }) => {
     return (
         <div>
             {ingredients.map((ingredient) => (
@@ -14,6 +15,7 @@ const IngredientList: React.FC<Props> = ({ ingredients, onAdd }) => {
                 key={ingredient.name}
                 item={ingredient}
                 onAdd={() => onAdd(ingredient.name)}
+                onRemove={() => onRemove(ingredient.name)}
                 />
             ))}
         </div>

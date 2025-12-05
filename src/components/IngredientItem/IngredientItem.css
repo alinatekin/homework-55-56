@@ -22,3 +22,11 @@
 button {
     padding: 6px 10px;
 }
+
+.remove-btn {
+    padding: 6px 10px;
+    margin-left: 4px;
+    background: #dc5b5b;
+    border: 1px solid #420404;
+    border-radius: 4px;
+}

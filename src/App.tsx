@@ -20,19 +20,29 @@ const App = () => {
   }, BASE_PRICE);
 
   const addIngredient = (name: string) => {
-    setIngredients(prev =>
-    prev.map(item =>
-    item.name === name
-    ? { ...item, count:item.count +1 }
-    : item
-     )
-    );
+      setIngredients(prev =>
+          prev.map(item =>
+              item.name === name
+                  ? {...item, count: item.count + 1}
+                  : item
+          )
+      );
   };
+
+    const removeIngredient = (name: string) => {
+        setIngredients(prev =>
+            prev.map(item =>
+                item.name === name && item.count > 0
+                    ? {...item, count: item.count - 1}
+                    : item
+            )
+        );
+    };
 
   return (
     <>
       <div className="app">
-      <IngredientList ingredients={INGREDIENTS} onAdd={addIngredient} />
+      <IngredientList ingredients={INGREDIENTS} onAdd={addIngredient} onRemove={removeIngredient} />
       <Burger ingredients={ingredients} price={totalPrice} />
       </div>
     </>
