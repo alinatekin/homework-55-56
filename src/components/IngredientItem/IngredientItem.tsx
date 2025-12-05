@@ -1,4 +1,5 @@
 import type {Ingredient} from "../../types";
+import "./IngredientItem.css";
 
 interface Props {
     item: Ingredient;

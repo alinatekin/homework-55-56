@@ -40,3 +40,14 @@
 .read-the-docs {
   color: #888;
 }
+
+.app {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.app > * {
+  flex: 1;
+}
