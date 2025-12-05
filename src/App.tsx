@@ -12,6 +12,13 @@ const App = () => {
     { name: "Bacon", count: 0 },
   ]);
 
+  const BASE_PRICE = 30;
+
+  const totalPrice = ingredients.reduce((acc, item) => {
+    const ingredientData = INGREDIENTS.find(i => i.name === item.name);
+    return acc + item.count * (ingredientData?.price || 0);
+  }, BASE_PRICE);
+
   const addIngredient = (name: string) => {
     setIngredients(prev =>
     prev.map(item =>
@@ -26,7 +33,7 @@ const App = () => {
     <>
       <div className="app">
       <IngredientList ingredients={INGREDIENTS} onAdd={addIngredient} />
-      <Burger ingredients={ingredients} />
+      <Burger ingredients={ingredients} price={totalPrice} />
       </div>
     </>
   )

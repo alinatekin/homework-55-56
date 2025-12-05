@@ -2,9 +2,10 @@ import "./Burger.css";
 
 interface Props {
     ingredients: {name:string; count:number}[];
+    price: number;
 }
 
-const Burger: React.FC<Props> = ({ ingredients }) => {
+const Burger: React.FC<Props> = ({ ingredients, price }) => {
     const layers: React.ReactNode[] = [];
 
     ingredients.forEach(item => {
@@ -19,6 +20,7 @@ const Burger: React.FC<Props> = ({ ingredients }) => {
     });
 
     return (
+        <div>
         <div className="Burger">
             <div className="BreadTop">
                 <div className="Seeds1"></div>
@@ -28,6 +30,9 @@ const Burger: React.FC<Props> = ({ ingredients }) => {
             {layers.length === 0 ? <p>Please add ingredients!</p> : layers}
 
             <div className="BreadBottom"></div>
+        </div>
+
+            <p className="BurgerPrice">Price: {price}</p>
         </div>
     );
 };
